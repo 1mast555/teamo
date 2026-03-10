@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Te amo.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:"Patrick Hand","Comic Neue",cursive;
+    background:linear-gradient(135deg,#c7e9ff,#b7f5d4);
+    text-align:center;
+    color:black;
+}
+
+.container{
+    padding:50px 25px;
+}
+
+#titulo{
+    font-size:64px;
+    cursor:pointer;
+    transition:0.3s;
+    color:#222;
+    position:relative;
+    display:inline-block;
+    letter-spacing:2px;
+}
+
+#titulo:hover{
+    color:#ff4d6d;
+    transform:scale(1.06);
+}
+
+.corazon{
+    position:absolute;
+    font-size:22px;
+    animation:flotar 1.2s ease forwards;
+}
+
+@keyframes flotar{
+    0%{opacity:1; transform:translateY(0) scale(1);} 
+    100%{opacity:0; transform:translateY(-70px) scale(1.7);} 
+}
+
+.texto{
+    max-width:900px;
+    margin:35px auto;
+    font-size:22px;
+    line-height:1.8;
+    background:rgba(255,255,255,0.7);
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.persona{
+    max-width:900px;
+    margin:35px auto;
+    font-size:22px;
+    line-height:1.8;
+    background:rgba(255,255,255,0.7);
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+#pregunta{
+    font-size:30px;
+    margin-bottom:18px;
+}
+
+.frase{
+    max-width:900px;
+    margin:40px auto;
+    font-size:26px;
+    line-height:1.7;
+    background:rgba(255,255,255,0.75);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+img{
+    width:220px;
+    margin-top:30px;
+    opacity:0.9;
+}
+
+hr{
+    border:none;
+    height:2px;
+    width:60%;
+    margin:40px auto;
+    background:rgba(0,0,0,0.15);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 id="titulo">Te amo</h1>
+
+<hr>
+
+<div class="texto">
+<p>
+Te amo Regina, te amo tanto que he decidido usar mis prendizajes<br>
+de programacion en dedicatorias para ti a pesar de que queden simples<br>
+ya que aun soy todo un inexperto, la verdad apenas esto es lo basico<br>
+no es mucho realmente, podria llegar a hacer mucho mas que esto <br>
+pero penso que por ahora algo simples pero bonito esta bien para ti<br>
+y pues tambien es que mucho realmente no se hasta ahora, pero si sigo<br>
+estudiando y practicando, te prometo que te hare cosas mucho mas elaboradas<br>
+ya que ya te habia dicho antes que tenia un proyecto algo grande para ti<br>
+pero para ese si tomara algo mas de tiempo y pues todo te lo hare con<br>
+cariño para ti, porque te amo en serio, te amo de verdad aunque<br>
+sea solo un tonto que le salen las cosas muy mal, ya que pues<br>
+al fin y al cabo no soy del todo una persona perfecta, tambien tengo<br>
+mis errores, errores que me gustaria mucho que me ayudaras a corregir<br>
+pero ya aparte de los errores y todo eso, quiero que sea esa persona...
+</p>
+</div>
+
+<hr>
+
+<div class="persona">
+<h2>Persona</h2>
+<p id="pregunta">¿A que me refiero con que quiero que seas esa PERSONA?</p>
+
+<p>
+-Quiero que seas esa persona que me acompañe por el resto de mi vida<br>
+-Quiero que seas esa persona que a pesar de todos los problemas sigas conmigo<br>
+-Quiero que seas esa persona, la cual comparta todo conmigo<br>
+-Quiero que seas esa persona en la cual puedo confiar todo lo mio<br>
+-Quiero que seas esa persona, la cual me ame y me quiera<br>
+-Quiero que seas esa persona que recibira todo mi amor y aprecio<br>
+-Quiero que seas esa persona, con la que compartire todo por siempre<br>
+-Quiero que seas esa persona ya que te amo con todo mi corazon
+</p>
+</div>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Love_Heart_SVG.svg" alt="amor">
+
+<div class="frase">
+<p>
+te amo más de lo que las palabras pueden explicar, cada día<br>
+que pasa me doy cuenta de lo importante que eres para mí,<br>
+de lo mucho que me gusta tenerte en mi vida y de lo feliz<br>
+que me hace saber que estás conmigo, porque contigo incluso<br>
+los días simples se sienten especiales y<br>
+todo tiene un poquito más de sentido
+</p>
+</div>
+
+</div>
+
+<script>
+const titulo = document.getElementById("titulo");
+
+titulo.addEventListener("click", function(){
+
+for(let i=0;i<3;i++){
+
+let heart = document.createElement("div");
+heart.className="corazon";
+heart.innerHTML="❤";
+
+let rect = titulo.getBoundingClientRect();
+
+let offsetX = (Math.random()*80)-40;
+let offsetY = (Math.random()*20);
+
+heart.style.left = (rect.left + rect.width/2 + offsetX) + "px";
+heart.style.top = (rect.top + window.scrollY + offsetY) + "px";
+
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},1200);
+
+}
+
+});
+</script>
+
+</body>
+</html>
